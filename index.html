@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Mahmoud Tolba | Front-End Developer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@100..900&family=JetBrains+Mono&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#a2eeff",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-highest": "#353534",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "primary": "#c0c1ff",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#c0c1ff",
+                        "tertiary-fixed": "#ffdadb",
+                        "primary-container": "#8083ff",
+                        "on-surface-variant": "#c7c4d7",
+                        "inverse-on-surface": "#313030",
+                        "tertiary-container": "#ff516a",
+                        "surface-container": "#201f1f",
+                        "on-surface": "#e5e2e1",
+                        "outline": "#908fa0",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary": "#67001b",
+                        "secondary-fixed-dim": "#2fd9f4",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#5b0017",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#004e5a",
+                        "secondary": "#5de6ff",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "on-secondary-fixed": "#001f25",
+                        "surface-dim": "#131313",
+                        "on-primary-container": "#0d0096",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary": "#00363e",
+                        "on-background": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "tertiary": "#ffb2b7",
+                        "secondary-container": "#00cbe6",
+                        "inverse-primary": "#494bd6",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "background": "#131313",
+                        "on-error": "#690005",
+                        "on-primary-fixed": "#07006c",
+                        "on-tertiary-fixed": "#40000d",
+                        "surface-bright": "#3a3939",
+                        "primary-fixed": "#e1e0ff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "on-secondary-container": "#00515d",
+                        "on-primary": "#1000a9",
+                        "surface-container-lowest": "#0e0e0e",
+                        "outline-variant": "#464554",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "xs": "4px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "container-max": "1200px",
+                        "base": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Geist"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Geist"],
+                        "display-xl-mobile": ["Geist"],
+                        "label-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "code": ["jetbrainsMono"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-xl-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "code": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0e0e0e;
+            color: #e5e2e1;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .glass-card {
+            background: rgba(25, 25, 25, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.15s ease-out, border-color 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+            will-change: transform;
+            transform-style: preserve-3d;
+        }
+        .glass-card:hover {
+            border-color: rgba(192, 193, 255, 0.3);
+        }
+        .glow-border:focus-within {
+            border-color: #8083ff;
+            box-shadow: 0 0 15px rgba(128, 131, 255, 0.2);
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, transparent, #131313);
+        }
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .magnetic-cta {
+            display: inline-block;
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .project-card-inner {
+            transform: translateZ(20px);
+            backface-visibility: hidden;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                transition: opacity 0.4s ease-in-out;
+                transform: none !important;
+            }
+            .reveal.active {
+                transform: none !important;
+            }
+            .magnetic-cta, .tilt-card, .glass-card, .project-tilt-card {
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-primary selection:text-on-primary">
+
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+    <div class="max-w-container-max mx-auto px-md py-base flex justify-between items-center h-16">
+        <span class="font-display-xl-mobile text-display-xl-mobile font-bold tracking-tighter text-on-surface">Tolba.</span>
+        <div class="hidden md:flex items-center gap-lg">
+            <a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-all duration-300" href="#about">About</a>
+            <a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-all duration-300" href="#projects">Projects</a>
+            <a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-all duration-300" href="#experience">Experience</a>
+            <a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-all duration-300" href="#contact">Contact</a>
+            <a href="mailto:mahmoudtolba499@gmail.com" class="bg-primary text-on-primary-container px-md py-2 rounded-full font-bold hover:scale-105 active:scale-95 transition-all magnetic-cta text-center">Hire Me</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-on-surface p-2">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-white/10 px-md py-4 space-y-3">
+        <a class="block text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-all" href="#about">About</a>
+        <a class="block text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-all" href="#projects">Projects</a>
+        <a class="block text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-all" href="#experience">Experience</a>
+        <a class="block text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-all" href="#contact">Contact</a>
+        <a href="mailto:mahmoudtolba499@gmail.com" class="block bg-primary text-on-primary-container px-md py-2 rounded-full font-bold text-center">Hire Me</a>
+    </div>
+</nav>
+
+<section class="relative min-h-screen flex items-center pt-xl reveal">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="max-w-container-max mx-auto px-md relative z-10 grid grid-cols-1 md:grid-cols-12 gap-lg items-center">
+        <div class="md:col-span-7">
+            <div class="inline-flex items-center gap-xs px-3 py-1 bg-secondary/10 border border-secondary/20 rounded-full mb-md animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#5de6ff]"></span>
+                <span id="dynamic-status" class="text-secondary font-label-md text-label-md uppercase tracking-wider transition-opacity duration-300 opacity-100">متاح للفرص الحالية</span>
+            </div>
+            <h1 class="font-display-xl text-display-xl-mobile md:text-display-xl mb-md leading-tight">
+                Mahmoud Tolba: Crafting <span class="text-primary">Next-Gen</span> Interfaces
+            </h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-lg">
+                Innovative Front-End Developer specialized in building fast, responsive, and pixel-perfect web applications using Vue.js, Nuxt.js, React.js and Next.js.
+            </p>
+            <div class="flex flex-wrap gap-md">
+                <a class="bg-white text-black px-lg py-3 rounded-full font-bold flex items-center gap-2 hover:translate-y-[-2px] transition-all shadow-xl magnetic-cta" href="#projects">
+                    View Projects
+                    <span class="material-symbols-outlined">arrow_outward</span>
+                </a>
+                <a class="px-lg py-3 border border-outline-variant rounded-full font-bold hover:bg-white/5 transition-all magnetic-cta" href="#contact">
+                    Contact Me
+                </a>
+            </div>
+        </div>
+        <div class="md:col-span-5 hidden md:block">
+            <div class="tilt-card relative group">
+                <div class="absolute -inset-4 bg-primary/20 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                <div class="aspect-square glass rounded-full overflow-hidden border border-white/20 p-4">
+                    <img class="w-full h-full object-cover rounded-full filter grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl" src="images/profile.jpg" alt="Mahmoud Tolba Portrait"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-xl bg-surface" id="experience">
+    <div class="max-w-container-max mx-auto px-md">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-lg stagger-container">
+            <div class="text-center md:text-left reveal">
+                <h3 class="font-display-xl-mobile text-display-xl-mobile text-primary font-bold mb-xs">15+</h3>
+                <p class="font-label-md text-label-md text-outline uppercase tracking-widest">Projects Contributed</p>
+            </div>
+            <div class="text-center md:text-left reveal">
+                <h3 class="font-display-xl-mobile text-display-xl-mobile text-secondary font-bold mb-xs">3+</h3>
+                <p class="font-label-md text-label-md text-outline uppercase tracking-widest">Years in Tech Journey</p>
+            </div>
+            <div class="text-center md:text-left reveal">
+                <h3 class="font-display-xl-mobile text-display-xl-mobile text-tertiary font-bold mb-xs">100%</h3>
+                <p class="font-label-md text-label-md text-outline uppercase tracking-widest">Responsive & Fluid UI</p>
+            </div>
+            <div class="text-center md:text-left reveal">
+                <h3 class="font-display-xl-mobile text-display-xl-mobile text-on-surface font-bold mb-xs">2+</h3>
+                <p class="font-label-md text-label-md text-outline uppercase tracking-widest">Companies & Freelance</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-xl bg-surface-container-lowest reveal" id="about">
+    <div class="max-w-container-max mx-auto px-md grid grid-cols-1 md:grid-cols-1 gap-xl items-center">
+        <div>
+            <span class="font-label-md text-label-md text-primary uppercase tracking-[0.2em] mb-md block">Technical Prowess</span>
+            <h2 class="font-headline-lg text-headline-lg mb-lg">Clean Code. Seamless Integrations.</h2>
+            <div class="space-y-md font-body-lg text-body-lg text-on-surface-variant mb-lg">
+                <p>I am a dedicated Front-End Developer with a strong track record of crafting user-centric interfaces. My expertise lies in seamless API integrations, working closely with backend teams to ensure robust application flow.</p>
+                <p>Currently transforming ideas into interactive web applications at <strong>Awamer Alshabaka</strong> and mentoring the next generation of coders as an Instructor at <strong>iSchool</strong>.</p>
+            </div>
+        </div>
+        
+        <div class="glass-card p-md md:p-lg rounded-xl w-full">
+            <h3 class="font-headline-md text-headline-md mb-lg border-b border-white/10 pb-4">Full Tech Stack & Skills</h3>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-md stagger-container">
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#E34F26]/50 hover:shadow-[0_0_15px_rgba(227,79,38,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/html5.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" style="group-hover: filter: drop-shadow(0 0 8px #E34F26);" alt="HTML5" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#E34F26] transition-colors font-semibold">HTML5</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#1572B6]/50 hover:shadow-[0_0_15px_rgba(21,114,182,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/css3.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="CSS3" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#1572B6] transition-colors font-semibold">CSS3</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#F7DF1E]/50 hover:shadow-[0_0_15px_rgba(247,223,30,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/javascript.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="JavaScript" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#F7DF1E] transition-colors font-semibold">JavaScript</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#3178C6]/50 hover:shadow-[0_0_15px_rgba(49,120,198,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/typescript.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="TypeScript" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#3178C6] transition-colors font-semibold">TypeScript</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#06B6D4]/50 hover:shadow-[0_0_15px_rgba(6,182,212,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/tailwindcss.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="Tailwind" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#06B6D4] transition-colors font-semibold">Tailwind</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#7952B3]/50 hover:shadow-[0_0_15px_rgba(121,82,179,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/bootstrap.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="Bootstrap" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#7952B3] transition-colors font-semibold">Bootstrap</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#4FC08D]/50 hover:shadow-[0_0_15px_rgba(79,192,141,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/vuedotjs.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="Vue.js" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#4FC08D] transition-colors font-semibold">Vue.js</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#00DC82]/50 hover:shadow-[0_0_15px_rgba(0,220,130,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/nuxtdotjs.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="Nuxt.js" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#00DC82] transition-colors font-semibold">Nuxt.js</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#61DAFB]/50 hover:shadow-[0_0_15px_rgba(97,218,251,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/react.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="React" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#61DAFB] transition-colors font-semibold">React</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#FFE066]/50 hover:shadow-[0_0_15px_rgba(255,224,102,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://raw.githubusercontent.com/vuejs/pinia/v2/packages/docs/.vitepress/public/logo.svg" class="w-9 h-9 transition-all duration-300" alt="Pinia" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#FFE066] transition-colors font-semibold">Pinia</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#A2EEFF]/50 hover:shadow-[0_0_15px_rgba(162,238,255,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2 text-white group-hover:text-[#A2EEFF] transition-colors">
+                        <span class="material-symbols-outlined text-4xl">devices</span>
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#A2EEFF] transition-colors font-semibold text-center">Responsive</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#777BB4]/50 hover:shadow-[0_0_15px_rgba(119,123,180,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/php.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="PHP" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#777BB4] transition-colors font-semibold">PHP</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#339933]/50 hover:shadow-[0_0_15px_rgba(51,153,51,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/nodedotjs.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="Node.js" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#339933] transition-colors font-semibold">Node.js</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#3ECF8E]/50 hover:shadow-[0_0_15px_rgba(62,207,142,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/supabase.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="Supabase" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#3ECF8E] transition-colors font-semibold">Supabase</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#FFCA28]/50 hover:shadow-[0_0_15px_rgba(255,202,40,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/firebase.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="Firebase" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#FFCA28] transition-colors font-semibold">Firebase</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#F05032]/50 hover:shadow-[0_0_15px_rgba(240,80,50,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/git.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="Git" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#F05032] transition-colors font-semibold">Git</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#FFFFFF]/50 hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="GitHub" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#FFFFFF] transition-colors font-semibold">GitHub</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#FC6D26]/50 hover:shadow-[0_0_15px_rgba(252,109,38,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/gitlab.svg" class="w-10 h-10 [filter:brightness(0)_invert(1)] group-hover:[filter:none] transition-all duration-300" alt="GitLab" />
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#FC6D26] transition-colors font-semibold">GitLab</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#009688]/50 hover:shadow-[0_0_15px_rgba(0,150,136,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2 text-white group-hover:text-[#009688] transition-colors">
+                        <span class="material-symbols-outlined text-4xl">api</span>
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#009688] transition-colors font-semibold text-center">REST APIs</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center p-4 glass rounded-lg group hover:scale-[1.05] hover:border-[#5A29E4]/50 hover:shadow-[0_0_15px_rgba(90,41,228,0.15)] transition-all duration-300 reveal">
+                    <div class="w-12 h-12 flex items-center justify-center mb-2 text-white group-hover:text-[#5A29E4] transition-colors">
+                        <span class="material-symbols-outlined text-4xl">sync_alt</span>
+                    </div>
+                    <span class="font-label-md text-label-md text-outline group-hover:text-[#5A29E4] transition-colors font-semibold text-center">Axios/Fetch</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-xl bg-surface" id="projects">
+    <div class="max-w-container-max mx-auto px-md">
+        <div class="flex justify-between items-end mb-xl reveal">
+            <div>
+                <span class="font-label-md text-label-md text-primary uppercase tracking-[0.2em] mb-md block">Portfolio</span>
+                <h2 class="font-headline-lg text-headline-lg">Selected Projects</h2>
+            </div>
+            <div class="hidden md:block">
+                <span class="text-outline font-label-md text-label-md">/ Recent Showcases</span>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg stagger-container">
+            
+            <div class="glass-card rounded-2xl overflow-hidden group project-tilt-card reveal">
+                <div class="project-card-inner">
+                    <div class="h-64 relative overflow-hidden bg-surface-container-high">
+                        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&auto=format&fit=crop&q=80" alt="Laurette Store Front & Product Grid Interface" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+                    </div>
+                    <div class="p-lg">
+                        <div class="flex gap-2 mb-md">
+                            <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase rounded">Vue / Nuxt</span>
+                            <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase rounded">Tailwind</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md mb-xs">Laurette E-Commerce</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-lg">Premium web interface designed for an elegant brand experience, featuring high-fidelity styling and full responsive layout system.</p>
+                        <div class="flex gap-md">
+                            <a href="https://laurette-site.vercel.app/" target="_blank" class="flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
+                                Live Demo <span class="material-symbols-outlined text-sm">open_in_new</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden group project-tilt-card reveal">
+                <div class="project-card-inner">
+                    <div class="h-64 relative overflow-hidden bg-surface-container-high">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80" alt="Rowad Individuals Dashboard UI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+                    </div>
+                    <div class="p-lg">
+                        <div class="flex gap-2 mb-md">
+                            <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase rounded">HTML5</span>
+                            <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase rounded">Tailwind</span>
+                            <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase rounded">JS Dashboard</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md mb-xs">individuals-rowad Dashboard</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-lg">A robust admin dashboard offering extensive analytical data views, consulting certification oversight, and financial metric monitors.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden group project-tilt-card reveal">
+                <div class="project-card-inner">
+                    <div class="h-64 relative overflow-hidden bg-surface-container-high">
+                        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&auto=format&fit=crop&q=80" alt="Wattani Project Management Data UI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+                    </div>
+                    <div class="p-lg">
+                        <div class="flex gap-2 mb-md">
+                            <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase rounded">Nuxt 4</span>
+                            <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase rounded">i18n Localization</span>
+                            <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase rounded">Pinia</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md mb-xs">Wattani Aquaculture</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-lg">A prominent Saudi cooperative web solution built to enhance aquaculture development, supporting advanced multi-language localization.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden group project-tilt-card reveal">
+                <div class="project-card-inner">
+                    <div class="h-64 relative overflow-hidden bg-surface-container-high">
+                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&auto=format&fit=crop&q=80" alt="Com-Core Marketplace Web View" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+                    </div>
+                    <div class="p-lg">
+                        <div class="flex gap-2 mb-md">
+                            <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase rounded">HTML / CSS</span>
+                            <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase rounded">JavaScript</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md mb-xs">Com-Core Marketplace</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-lg">A digital marketplace solution designed to connect Saudi local brands directly with target consumers.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="py-xl bg-surface-container-lowest" id="experience-timeline">
+    <div class="max-w-container-max mx-auto px-md">
+        <h2 class="font-headline-lg text-headline-lg text-center mb-xl reveal">Professional Experience</h2>
+        <div class="max-w-2xl mx-auto space-y-lg relative before:absolute before:inset-0 before:left-4 md:before:left-1/2 before:w-0.5 before:bg-white/10">
+            
+            <div class="relative flex flex-col md:flex-row items-start md:justify-between group reveal">
+                <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-primary rounded-full transform -translate-x-1/2 z-10 border-4 border-surface"></div>
+                <div class="pl-10 md:pl-0 md:w-[45%] md:text-right">
+                    <span class="text-primary font-bold block">04/2026 - Present</span>
+                    <h3 class="font-headline-md text-xl font-bold">Front End Developer</h3>
+                    <p class="text-outline text-sm">Awamer Alshabaka (Onsite)</p>
+                </div>
+                <div class="hidden md:block w-[45%]"></div>
+            </div>
+
+            <div class="relative flex flex-col md:flex-row items-start md:justify-between group reveal">
+                <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-secondary rounded-full transform -translate-x-1/2 z-10 border-4 border-surface"></div>
+                <div class="hidden md:block w-[45%]"></div>
+                <div class="pl-10 md:pl-0 md:w-[45%]">
+                    <span class="text-secondary font-bold block">05/2025 - 12/2025</span>
+                    <h3 class="font-headline-md text-xl font-bold">Freelance Web Developer</h3>
+                    <p class="text-outline text-sm">Remote Projects</p>
+                </div>
+            </div>
+
+            <div class="relative flex flex-col md:flex-row items-start md:justify-between group reveal">
+                <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-tertiary rounded-full transform -translate-x-1/2 z-10 border-4 border-surface"></div>
+                <div class="pl-10 md:pl-0 md:w-[45%] md:text-right">
+                    <span class="text-tertiary font-bold block">06/2025 - Present</span>
+                    <h3 class="font-headline-md text-xl font-bold">Coding Instructor</h3>
+                    <p class="text-outline text-sm">@iSchool (Part-Time)</p>
+                </div>
+                <div class="hidden md:block w-[45%]"></div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="py-xl bg-surface-container-lowest reveal" id="contact">
+    <div class="max-w-container-max mx-auto px-md">
+        <div class="glass-card rounded-3xl p-lg md:p-xl grid grid-cols-1 md:grid-cols-2 gap-xl">
+            <div>
+                <h2 class="font-headline-lg text-headline-lg mb-md">Let's build something <span class="text-primary">extraordinary.</span></h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-xl">Currently open to innovative web applications and high-impact front-end positions.</p>
+                <div class="space-y-lg">
+                    <div class="flex items-center gap-md group">
+                        <div class="w-10 h-10 glass rounded-full flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined">mail</span>
+                        </div>
+                        <span class="font-body-md text-body-md">mahmoudtolba499@gmail.com</span>
+                    </div>
+                    <div class="flex items-center gap-md">
+                        <div class="w-10 h-10 glass rounded-full flex items-center justify-center text-secondary">
+                            <span class="material-symbols-outlined">location_on</span>
+                        </div>
+                        <span class="font-body-md text-body-md">Cairo / Mansoura, Egypt</span>
+                    </div>
+                </div>
+            </div>
+            <form class="space-y-md" action="https://formspree.io/f/YOUR_ID_HERE" method="POST">
+                <div class="grid grid-cols-2 gap-md">
+                    <div class="space-y-xs">
+                        <label class="font-label-md text-label-md text-outline">Name</label>
+                        <input name="name" class="w-full bg-surface-container border border-outline-variant rounded-lg p-3 text-on-surface focus:outline-none glow-border transition-all" placeholder="John Doe" type="text" required/>
+                    </div>
+                    <div class="space-y-xs">
+                        <label class="font-label-md text-label-md text-outline">Email</label>
+                        <input name="email" class="w-full bg-surface-container border border-outline-variant rounded-lg p-3 text-on-surface focus:outline-none glow-border transition-all" placeholder="john@example.com" type="email" required/>
+                    </div>
+                </div>
+                <div class="space-y-xs">
+                    <label class="font-label-md text-label-md text-outline">Message</label>
+                    <textarea name="message" class="w-full bg-surface-container border border-outline-variant rounded-lg p-3 text-on-surface focus:outline-none glow-border transition-all" placeholder="Tell me about your project..." rows="4" required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-primary text-on-primary-container font-bold py-4 rounded-lg hover:scale-[1.02] active:scale-95 transition-all shadow-lg magnetic-cta">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-surface-container-lowest py-xl border-t border-white/5">
+    <div class="max-w-container-max mx-auto px-md flex flex-col md:flex-row justify-between items-center gap-md">
+        <span class="font-display-xl-mobile text-display-xl-mobile font-bold text-on-surface">Tolba.</span>
+        <p class="font-body-md text-body-md text-outline">© 2026 Mahmoud Tolba. All rights reserved.</p>
+        <div class="flex gap-lg">
+            <a class="text-outline hover:text-secondary transition-colors font-body-md" href="#">Privacy</a>
+            <a class="text-outline hover:text-secondary transition-colors font-body-md" href="#">Terms</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Simple script to handle dynamic reveal animations and mobile menu
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+        reveals.forEach(reveal => {
+            const windowHeight = window.innerHeight;
+            const elementTop = reveal.getBoundingClientRect().top;
+            const elementVisible = 100;
+            if (elementTop < windowHeight - elementVisible) {
+                reveal.classList.add('active');
+            }
+        });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+</script>
+</body>
+</html>
